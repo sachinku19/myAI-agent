@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' http://127.0.0.1:8000;"
+    />
+    <title>NOVA Mini</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: transparent;
+        user-select: none;
+        font-family: 'Segoe UI', system-ui, sans-serif;
+      }
+
+      .stage {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        -webkit-app-region: drag;
+      }
+
+      .bot-wrap {
+        position: relative;
+        width: 78px;
+        height: 78px;
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+        -webkit-app-region: no-drag;
+        animation: hoverBob 2.8s ease-in-out infinite;
+      }
+
+      .halo {
+        position: absolute;
+        inset: -2px;
+        border-radius: 50%;
+        border: 1.5px solid rgba(255, 255, 255, 0.16);
+        border-top-color: #f5f5f5;
+        animation: spin 8s linear infinite;
+      }
+
+      .listening .halo {
+        border-color: rgba(248, 113, 113, 0.45);
+        border-top-color: #f5f5f5;
+        animation-duration: 1.4s;
+      }
+
+      .thinking .halo {
+        border-top-color: #ffffff;
+        animation-duration: 1s;
+      }
+
+      .bot-svg {
+        width: 66px;
+        height: 66px;
+        filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.7));
+      }
+
+      .eye {
+        transform-origin: center;
+        animation: blink 4.2s infinite;
+      }
+
+      .antenna-dot { animation: antennaPulse 1.8s ease-in-out infinite; }
+      .listening .antenna-dot { fill: #f87171; animation-duration: 0.45s; }
+
+      .controls {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        -webkit-app-region: no-drag;
+      }
+
+      .pill-btn {
+        height: 24px;
+        padding: 0 9px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        background: rgba(14, 14, 14, 0.94);
+        color: #f5f5f5;
+        font-size: 10.5px;
+        font-weight: 600;
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+      }
+
+      .pill-btn:hover { border-color: #ffffff; background: #222222; }
+      .pill-btn.active { border-color: #f87171; color: #fecaca; background: rgba(127, 29, 29, 0.78); }
+
+      .status-text {
+        font-size: 9.5px;
+        color: #e5e5e5;
+        background: rgba(10, 10, 10, 0.9);
+        padding: 1px 7px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        max-width: 118px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        opacity: 0;
+        transition: opacity 180ms ease;
+      }
+      .status-text.show { opacity: 1; }
+
+      @keyframes hoverBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      @keyframes blink { 0%, 44%, 48%, 100% { transform: scaleY(1); } 46% { transform: scaleY(0.12); } }
+      @keyframes antennaPulse { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+    </style>
+  </head>
+  <body>
+    <div class="stage">
+      <div class="bot-wrap" id="bot" title="Click to talk · Double-click to open NOVA">
+        <div class="halo"></div>
+        <svg class="bot-svg" viewBox="0 0 100 100" fill="none">
+          <line x1="50" y1="10" x2="50" y2="23" stroke="#a3a3a3" stroke-width="3" stroke-linecap="round"/>
+          <circle class="antenna-dot" cx="50" cy="9" r="4.5" fill="#f5f5f5"/>
+          <rect x="10" y="42" width="8" height="22" rx="4" fill="#1c1c1c" stroke="rgba(255,255,255,0.28)" stroke-width="1.4"/>
+          <rect x="82" y="42" width="8" height="22" rx="4" fill="#1c1c1c" stroke="rgba(255,255,255,0.28)" stroke-width="1.4"/>
+          <rect x="18" y="24" width="64" height="52" rx="20" fill="url(#headGrad)" stroke="rgba(255,255,255,0.26)" stroke-width="1.8"/>
+          <rect x="27" y="36" width="46" height="24" rx="10" fill="#050505" stroke="rgba(255,255,255,0.18)" stroke-width="1.1"/>
+          <rect class="eye" x="35" y="43" width="10" height="10" rx="5" fill="#f5f5f5"/>
+          <rect class="eye" x="55" y="43" width="10" height="10" rx="5" fill="#f5f5f5"/>
+          <circle cx="50" cy="84" r="6.5" fill="#141414" stroke="rgba(255,255,255,0.35)" stroke-width="1.6"/>
+          <circle cx="50" cy="84" r="2.5" fill="#f5f5f5"/>
+          <defs>
+            <linearGradient id="headGrad" x1="18" y1="24" x2="82" y2="76" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#262626"/>
+              <stop offset="1" stop-color="#111111"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div class="controls">
+        <button class="pill-btn" id="micBtn" title="Speak a command">Mic</button>
+        <button class="pill-btn" id="openBtn" title="Restore NOVA AI window">Open</button>
+      </div>
+      <div class="status-text" id="statusText">Ready</div>
+    </div>
+
+    <script>
+      const bot = document.getElementById('bot');
+      const micBtn = document.getElementById('micBtn');
+      const openBtn = document.getElementById('openBtn');
+      const statusText = document.getElementById('statusText');
+
+      let recorder = null;
+      let stream = null;
+      let chunks = [];
+      let recording = false;
+
+      function setMode(mode, label) {
+        bot.classList.remove('listening', 'thinking');
+        if (mode) bot.classList.add(mode);
+        if (label) {
+          statusText.textContent = label;
+          statusText.classList.add('show');
+        } else {
+          statusText.classList.remove('show');
+        }
+      }
+
+      async function toggleMic() {
+        if (recording && recorder && recorder.state !== 'inactive') {
+          recorder.stop();
+          return;
+        }
+        try {
+          stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          chunks = [];
+          const mimeType = MediaRecorder.isTypeSupported('audio/webm;codecs=opus') ? 'audio/webm;codecs=opus' : 'audio/webm';
+          recorder = new MediaRecorder(stream, { mimeType });
+          recorder.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
+          recorder.onstop = async () => {
+            recording = false;
+            micBtn.classList.remove('active');
+            micBtn.textContent = 'Mic';
+            const blob = new Blob(chunks, { type: recorder.mimeType || 'audio/webm' });
+            stream.getTracks().forEach((t) => t.stop());
+            stream = null;
+
+            setMode('thinking', 'Thinking...');
+            try {
+              const buf = new Uint8Array(await blob.arrayBuffer());
+              const stt = await window.novaAPI.transcribeAudio({ audioBuffer: buf, mimeType: blob.type, filename: 'mini.webm' });
+              if (!stt || !stt.success || !stt.text) {
+                setMode('', stt && stt.error ? 'Try again' : 'No speech');
+                setTimeout(() => setMode('', ''), 1800);
+                return;
+              }
+              setMode('thinking', stt.text);
+              const res = await window.novaAPI.sendAgentMessage({ message: stt.text, input_mode: 'voice', stt_confidence: stt.confidence });
+              if (res && res.response) {
+                void window.novaAPI.speakText({ text: res.response });
+                setMode('', res.status === 'pending_confirmation' ? 'Approval needed' : 'Done');
+                if (res.status === 'pending_confirmation') {
+                  window.novaAPI.restoreMainWindow();
+                }
+              }
+            } catch {
+              setMode('', 'Error');
+            }
+            setTimeout(() => setMode('', ''), 2200);
+          };
+          recorder.start();
+          recording = true;
+          micBtn.classList.add('active');
+          micBtn.textContent = 'Stop';
+          setMode('listening', 'Listening...');
+        } catch {
+          setMode('', 'No mic');
+          setTimeout(() => setMode('', ''), 1800);
+        }
+      }
+
+      micBtn.addEventListener('click', toggleMic);
+      bot.addEventListener('click', toggleMic);
+      bot.addEventListener('dblclick', () => window.novaAPI.restoreMainWindow());
+      openBtn.addEventListener('click', () => window.novaAPI.restoreMainWindow());
+    </script>
+  </body>
+</html>

@@ -1,0 +1,64 @@
+:root {
+  /* Matte-finish pure black surface hierarchy (zero blue tint) */
+  --bg-canvas: #0a0a0a;
+  --bg-sidebar: #0e0e0e;
+  --bg-surface: #141414;
+  --bg-elevated: #1c1c1c;
+  --bg-hover: #242424;
+  --bg-glass: rgba(12, 12, 12, 0.88);
+
+  /* Crisp neutral hairline borders */
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.15);
+  --border-focus: rgba(255, 255, 255, 0.35);
+
+  /* Monochrome matte platinum accent system */
+  --accent-violet: #d4d4d4;
+  --accent-violet-soft: #f5f5f5;
+  --accent-violet-bg: rgba(255, 255, 255, 0.08);
+  --accent-violet-border: rgba(255, 255, 255, 0.2);
+
+  --accent-cyan: #e5e5e5;
+  --accent-cyan-soft: #d4d4d4;
+  --accent-cyan-bg: rgba(255, 255, 255, 0.07);
+  --accent-cyan-border: rgba(255, 255, 255, 0.22);
+
+  /* Compatibility aliases */
+  --gold-primary: #f5f5f5;
+  --gold-soft: #e5e5e5;
+  --gold-muted: rgba(255, 255, 255, 0.08);
+  --gold-border: rgba(255, 255, 255, 0.2);
+
+  /* Typography */
+  --text-primary: #f5f5f5;
+  --text-secondary: #a3a3a3;
+  --text-tertiary: #6e6e6e;
+
+  /* Semantic statuses only */
+  --status-ok: #34d399;
+  --status-ok-bg: rgba(52, 211, 153, 0.1);
+  --status-ok-border: rgba(52, 211, 153, 0.28);
+
+  --status-warn: #fbbf24;
+  --status-warn-bg: rgba(251, 191, 36, 0.1);
+  --status-warn-border: rgba(251, 191, 36, 0.28);
+
+  --status-err: #f87171;
+  --status-err-bg: rgba(248, 113, 113, 0.1);
+  --status-err-border: rgba(248, 113, 113, 0.3);
+
+  --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'Cascadia Code', 'JetBrains Mono', 'Consolas', ui-monospace, monospace;
+
+  --radius-xs: 5px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 150ms var(--ease-out);
+  --transition-med: 240ms var(--ease-out);
+  --shadow-composer: 0 12px 36px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.09);
+  --shadow-composer-focus: 0 14px 40px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.28);
+}
